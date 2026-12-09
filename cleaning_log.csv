@@ -1,0 +1,17 @@
+Problem,Rule applied,Rows changed,Reason / decision
+Exact duplicate records,Removed exact duplicate rows; retained first occurrence.,37,Exact duplicates contain no additional information.
+Mixed date formats,Parsed mixed formats using day-first interpretation for slash dates; standardized to YYYY-MM-DD.,518,The data dictionary specifies day/month/year for slash dates.
+City spelling and case variants,"Trimmed whitespace, standardized case and mapped known aliases.",255,Mapped known city aliases to canonical names; other city labels were title-cased.
+State formatting and missing states,Standardized state capitalization and filled blanks only when city-to-state mapping was unambiguous.,22,No state was inferred when the city did not support a reliable mapping.
+Category variants,Mapped case and wording variants to standard category labels.,141,Preserved category meaning while consolidating spelling/case.
+Payment method variants and blanks,"Standardized UPI, card types, COD and Net Banking; labeled blanks 'Not recorded'.",264,Debit/Credit Card grouped as Card; COD equals Cash on Delivery. Missing values explicitly flagged.
+Delivery status case variants,Standardized capitalization to the documented status labels.,52,Only text formatting was changed.
+Customer name formatting,Trimmed excess spaces and standardized capitalization.,169,Names were not otherwise inferred or changed.
+Product text whitespace,Trimmed leading/trailing whitespace.,0,Product labels were otherwise preserved.
+Unit price currency formats,Removed ₹/Rs. prefixes and thousands separators; converted to numeric INR.,1187,Missing prices remain blank; no price was invented.
+Discount representation,"Converted 0.10, 10 and 10% to decimal fraction 0.10.",1070,Values <=1 treated as proportions; values >1 as percentage points. Missing discounts not assumed zero.
+Impossible quantity values,Set quantity below 1 to missing; retained the order rows.,18,Data dictionary says values below 1 are impossible; no valid quantity can be inferred.
+Invalid ratings,Set ratings outside 1–5 to missing.,15,Data dictionary defines rating range as 1–5; 0 and 6 are invalid.
+Missing city values,Replaced blanks with 'Not recorded'.,11,No reliable city could be inferred.
+Conflicting order ID reuse,Added DUP suffix to later records sharing an ID; retained all records.,3,Three reused IDs referred to different order details. Suffixing preserves records and creates unique identifiers.
+Non-positive unit prices,Set zero/negative prices to missing; retained rows.,0,A unit price must be positive; no valid replacement value was available.
